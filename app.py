@@ -1,6 +1,12 @@
 import streamlit as st
 import os
 from pathlib import Path
+import pytesseract
+import shutil
+
+# Failsafe: explicitly point to tesseract if PATH fails
+if shutil.which("tesseract") is None:
+    pytesseract.pytesseract.tesseract_cmd = r"C:\Program Files\Tesseract-OCR\tesseract.exe"
 
 # Configure page
 st.set_page_config(
